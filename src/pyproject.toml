@@ -1,0 +1,18 @@
+[project]
+name = "ischess"
+version = "0.1.0"
+description = "Chess simulator GUI for writing and testing chess bots (ISChess project)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.3.4",
+    "pyqt6>=6.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipdb>=0.13.13",
+]
+
+[tool.pyright]
+typeCheckingMode = "off"
