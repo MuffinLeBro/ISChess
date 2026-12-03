@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+TennAI_Bot.py
+TennAI_utils.py
+TennAI.py
+chessbot_v2.py
