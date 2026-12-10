@@ -19,4 +19,4 @@ def chess_bot(player_sequence, board, time_budget, **kwargs):
     return (0,0), (0,0)
 
 #   Example how to register the function
-register_chess_bot("BFS_Bot", chess_bot)
+register_chess_bot("BFS_Bot_v1", chess_bot)
