@@ -108,8 +108,8 @@ def possible_moove(board,piecePos,playerColor):
         possibleMove = [*possibleMove, *moove_axis(),*diagonal_moove()]
 
     # roi
-    elif piece == 'k':
-        kingJumps = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0)(1,1)]
+    elif pieceType == 'k':
+        kingJumps = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
         for dl, dc in kingJumps:
             target = (pieceLine + dl, pieceCol + dc)
             if free(target) or is_eatable(target):
