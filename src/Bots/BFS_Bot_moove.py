@@ -73,8 +73,8 @@ def possible_moove(board,piecePos,playerColor):
         ]
     def diagonal_moove():
         return[
+            *find_dir_from_pos(1,-1),
             *find_dir_from_pos(1,1),
-            *find_dir_from_pos(-1,-1),
             *find_dir_from_pos(-1,1),
             *find_dir_from_pos(-1,-1)
         ]
@@ -93,6 +93,9 @@ def possible_moove(board,piecePos,playerColor):
     elif pieceType == 'r':
         possibleMove = [*possibleMove, *moove_axis()]
 
+    # fou
+    elif pieceType == 'b':
+        possibleMove = [*possibleMove, *diagonal_moove()]
     # knight
     elif pieceType == 'n':
         possibleJumps = [(-2,1),(-1,2),(1,2),(2,1),(2,-1),(1,-2),(-1,-2),(-2,-1)]
@@ -100,4 +103,16 @@ def possible_moove(board,piecePos,playerColor):
             target = (pieceLine + dl, pieceCol + dc)
             if free(target) or is_eatable(target):
                 possibleMove.append((piecePos, target))
+    # Reine 
+    elif pieceType == 'q':
+        possibleMove = [*possibleMove, *moove_axis(),*diagonal_moove()]
+
+    # roi
+    elif piece == 'k':
+        kingJumps = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0)(1,1)]
+        for dl, dc in kingJumps:
+            target = (pieceLine + dl, pieceCol + dc)
+            if free(target) or is_eatable(target):
+                possibleMove.append((piecePos, target))
     return possibleMove
+
