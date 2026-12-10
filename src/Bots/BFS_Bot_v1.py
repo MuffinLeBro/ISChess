@@ -19,7 +19,7 @@ def chess_bot(player_sequence, board, time_budget, **kwargs):
 
     # capture prioritaire pour l'isntant 
     for start, end in mooves:
-        pieceTarget = board[end[0],start[0]]
+        pieceTarget = board[end[0],start[1]]
         if pieceTarget != '' and pieceTarget[1] != color:
             return start, end
     return mooves[0]
