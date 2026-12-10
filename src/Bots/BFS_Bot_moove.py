@@ -10,13 +10,13 @@ def stand_pos(line,column,color):
 def possible_moove(board,piecePos,playerColor):
     pieceLine, pieceCol = piecePos
     piece = board[pieceLine, pieceCol] 
+    pieceType = piece[0]
     pieceColor = piece[1]
     playerPiece = (pieceColor == playerColor)
-    pawnDir = 0
 
-    if playerPiece :
+    if pieceColor == 'w':
         pawnDir = 1
-    else:
+    else :
         pawnDir = -1
    
     def is_inside(pos):
@@ -53,5 +53,51 @@ def possible_moove(board,piecePos,playerColor):
                 currentPosition = (currentPosition[0] + lineIncrement , currentPosition[1] + ColIncrement)
         return moveDirection
 
+    def find_dir_from_pos(lineIncr, colIncr):
+        moveDirection = []
+        currentPos = (pieceLine + lineIncr, pieceCol + colIncr)
+        while free(currentPos) or is_eatable(currentPos):
+                moveDirection.append((piecePos, currentPos))
+                if is_eatable(currentPos): 
+                    break
+                currentPos = (currentPos[0] + lineIncr, currentPos[1] + colIncr)
+        return moveDirection
 
-    
+    def moove_axis():
+        #Direction possible
+        return[
+            *find_dir_from_pos(1,0),
+            *find_dir_from_pos(-1,0),
+            *find_dir_from_pos(0,1),
+            *find_dir_from_pos(0,-1)
+        ]
+    def diagonal_moove():
+        return[
+            *find_dir_from_pos(1,1),
+            *find_dir_from_pos(-1,-1),
+            *find_dir_from_pos(-1,1),
+            *find_dir_from_pos(-1,-1)
+        ]
+
+    possibleMove = []
+
+    # pawn
+    if pieceType == 'p':
+        if free((pieceLine + pawnDir, pieceCol)):
+            possibleMove.append((piecePos, (pieceLine + pawnDir, pieceCol)))
+        if is_eatable((pieceLine + pawnDir, pieceCol + 1)):
+            possibleMove.append((piecePos, (pieceLine + pawnDir, pieceCol + 1)))
+        if is_eatable((pieceLine + pawnDir, pieceCol - 1)):
+            possibleMove.append((piecePos, (pieceLine + pawnDir, pieceCol - 1)))
+    #rock
+    elif pieceType == 'r':
+        possibleMove = [*possibleMove, *moove_axis()]
+
+    # knight
+    elif pieceType == 'n':
+        possibleJumps = [(-2,1),(-1,2),(1,2),(2,1),(2,-1),(1,-2),(-1,-2),(-2,-1)]
+        for dl, dc in possibleJumps:
+            target = (pieceLine + dl, pieceCol + dc)
+            if free(target) or is_eatable(target):
+                possibleMove.append((piecePos, target))
+    return possibleMove
