@@ -1,4 +1,6 @@
 import copy
+possibleJumps = [(-2,1),(-1,2),(1,2),(2,1),(2,-1),(1,-2),(-1,-2),(-2,-1)]
+kingJumps = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
 
 def stand_pos(line,column,color):
     if color == 'w':
@@ -40,18 +42,6 @@ def possible_moove(board,piecePos,playerColor):
             return False
         else:
             return board[pos[0], pos[1]] == ''
-
-    # Trouve un coup à jouer depuis la position actuelle d'un pion choisi
-    def find_moves(lineIncrement, ColIncrement):
-        moveDirection = [] 
-        currentPosition = (pieceLine + lineIncrement, pieceCol + ColIncrement)
-        while free(currentPosition) or is_eatable(currentPosition):
-            moveDirection.append((piecePos,currentPosition))
-            if is_eatable(currentPosition):
-                break
-            else :
-                currentPosition = (currentPosition[0] + lineIncrement , currentPosition[1] + ColIncrement)
-        return moveDirection
 
     def find_dir_from_pos(lineIncr, colIncr):
         moveDirection = []
@@ -98,7 +88,7 @@ def possible_moove(board,piecePos,playerColor):
         possibleMove = [*possibleMove, *diagonal_moove()]
     # knight
     elif pieceType == 'n':
-        possibleJumps = [(-2,1),(-1,2),(1,2),(2,1),(2,-1),(1,-2),(-1,-2),(-2,-1)]
+       
         for dl, dc in possibleJumps:
             target = (pieceLine + dl, pieceCol + dc)
             if free(target) or is_eatable(target):
@@ -109,10 +99,8 @@ def possible_moove(board,piecePos,playerColor):
 
     # roi
     elif pieceType == 'k':
-        kingJumps = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
         for dl, dc in kingJumps:
             target = (pieceLine + dl, pieceCol + dc)
             if free(target) or is_eatable(target):
                 possibleMove.append((piecePos, target))
     return possibleMove
-
